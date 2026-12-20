@@ -1,5 +1,7 @@
 # Relatório Leroy Merlin — Análises RGIS (Edição Client-Side)
 
+https://rgis-samack.github.io/relatorioleroy/
+
 Versão web do dashboard **Análises RGIS / Leroy Merlin** que roda **100% no navegador**, no mesmo formato prático do projeto **Sam's Club**: o usuário seleciona ou arrasta os arquivos `.csv` e o site gera todo o dashboard instantaneamente, **sem senha** e **sem enviar dados para o GitHub**.
 
 ---
@@ -17,6 +19,6 @@ Versão web do dashboard **Análises RGIS / Leroy Merlin** que roda **100% no na
 - **Privacidade dos dados:** nenhum byte dos CSVs sai do dispositivo do usuário. Nada vai para o GitHub, servidor ou `localStorage` — ao fechar a aba, os dados somem.
 
 ---
-   `https://rgis-samack.github.io/relatorioleroy/`
+   
 
 
