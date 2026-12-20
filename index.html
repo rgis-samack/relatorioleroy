@@ -6,7 +6,7 @@
     <title>Análises RGIS · Leroy Merlin</title>
     <meta name="description" content="Dashboard client-side de Análise de Itens e Valor RGIS / Leroy Merlin. Processamento 100% local no navegador.">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff'/%3E%3Cpolygon points='32,12 56,50 8,50' fill='%2378BE20'/%3E%3C/svg%3E">
-    <link rel="stylesheet" href="style.css?v=20261220_lm2">
+    <link rel="stylesheet" href="style.css?v=20261220_lm4">
 </head>
 <body>
 
@@ -39,8 +39,14 @@
         </div>
     </div>
 
-    <!-- TELA INICIAL DE UPLOAD (IDENTIDADE OFICIAL LEROY MERLIN + ANIMAÇÕES) -->
+    <!-- TELA INICIAL DE UPLOAD (MODELO A: MARQUEE CINÉTICO + SAMACK | RGIS 697) -->
     <div id="upload-view">
+        <!-- Destaque superior atravessando exatamente a divisória verde/branca -->
+        <div class="m2-top-brand" aria-label="Samack RGIS 697">
+            <span class="m2-top-samack">Samack</span>
+            <span class="m2-top-rgis">RGIS 697</span>
+        </div>
+
         <section class="m2-left">
             <!-- Camadas de fundo animadas na paleta verde oficial Leroy Merlin (#78BE20) -->
             <div class="m2-aurora m2-aurora-1" aria-hidden="true"></div>
@@ -49,12 +55,36 @@
             <div class="m2-grid-bg" aria-hidden="true"></div>
             <div class="m2-beam" aria-hidden="true"></div>
 
-            <!-- Silhuetas triangulares arquitetônicas inspiradas no logo Leroy Merlin -->
+            <!-- Valores oficiais Leroy Merlin / ADEO animados em Marquee Cinético -->
+            <div class="val-marquee-bg" aria-hidden="true">
+                <div class="val-row outline dir-l" style="--dur:40s">
+                    <span class="val-track"><span>HONESTIDADE</span><i class="val-sep"></i><span>RESPEITO</span><i class="val-sep"></i><span>COERÊNCIA</span><i class="val-sep"></i><span>PARTILHA</span><i class="val-sep"></i></span>
+                    <span class="val-track"><span>HONESTIDADE</span><i class="val-sep"></i><span>RESPEITO</span><i class="val-sep"></i><span>COERÊNCIA</span><i class="val-sep"></i><span>PARTILHA</span><i class="val-sep"></i></span>
+                </div>
+                <div class="val-row solid dir-r" style="--dur:46s">
+                    <span class="val-track"><span>GENEROSIDADE</span><i class="val-sep"></i><span>PROXIMIDADE</span><i class="val-sep"></i><span>REALIZAÇÃO</span><i class="val-sep"></i><span>SEGURANÇA</span><i class="val-sep"></i></span>
+                    <span class="val-track"><span>GENEROSIDADE</span><i class="val-sep"></i><span>PROXIMIDADE</span><i class="val-sep"></i><span>REALIZAÇÃO</span><i class="val-sep"></i><span>SEGURANÇA</span><i class="val-sep"></i></span>
+                </div>
+                <div class="val-row outline dir-l" style="--dur:34s">
+                    <span class="val-track"><span>PARTILHA</span><i class="val-sep"></i><span>SEGURANÇA</span><i class="val-sep"></i><span>HONESTIDADE</span><i class="val-sep"></i><span>RESPEITO</span><i class="val-sep"></i></span>
+                    <span class="val-track"><span>PARTILHA</span><i class="val-sep"></i><span>SEGURANÇA</span><i class="val-sep"></i><span>HONESTIDADE</span><i class="val-sep"></i><span>RESPEITO</span><i class="val-sep"></i></span>
+                </div>
+                <div class="val-row soft dir-r" style="--dur:52s">
+                    <span class="val-track"><span>COERÊNCIA</span><i class="val-sep"></i><span>GENEROSIDADE</span><i class="val-sep"></i><span>PROXIMIDADE</span><i class="val-sep"></i><span>REALIZAÇÃO</span><i class="val-sep"></i></span>
+                    <span class="val-track"><span>COERÊNCIA</span><i class="val-sep"></i><span>GENEROSIDADE</span><i class="val-sep"></i><span>PROXIMIDADE</span><i class="val-sep"></i><span>REALIZAÇÃO</span><i class="val-sep"></i></span>
+                </div>
+                <div class="val-row outline dir-l" style="--dur:42s">
+                    <span class="val-track"><span>RESPEITO AO OUTRO</span><i class="val-sep"></i><span>COERÊNCIA</span><i class="val-sep"></i><span>PARTILHA</span><i class="val-sep"></i></span>
+                    <span class="val-track"><span>RESPEITO AO OUTRO</span><i class="val-sep"></i><span>COERÊNCIA</span><i class="val-sep"></i><span>PARTILHA</span><i class="val-sep"></i></span>
+                </div>
+                <div class="val-row solid dir-r" style="--dur:38s">
+                    <span class="val-track"><span>SEGURANÇA</span><i class="val-sep"></i><span>HONESTIDADE</span><i class="val-sep"></i><span>PROXIMIDADE</span><i class="val-sep"></i><span>GENEROSIDADE</span><i class="val-sep"></i></span>
+                    <span class="val-track"><span>SEGURANÇA</span><i class="val-sep"></i><span>HONESTIDADE</span><i class="val-sep"></i><span>PROXIMIDADE</span><i class="val-sep"></i><span>GENEROSIDADE</span><i class="val-sep"></i></span>
+                </div>
+            </div>
+
+            <!-- Partículas sutis em ascensão -->
             <div class="m2-geo-layer" aria-hidden="true">
-                <svg class="m2-tri m2-tri-1" viewBox="0 0 120 104"><polygon points="60,4 116,100 4,100" fill="none" stroke="rgba(164,227,76,0.22)" stroke-width="1.5"/></svg>
-                <svg class="m2-tri m2-tri-2" viewBox="0 0 120 104"><polygon points="60,4 116,100 4,100" fill="rgba(120,190,32,0.09)"/></svg>
-                <svg class="m2-tri m2-tri-3" viewBox="0 0 120 104"><polygon points="60,4 116,100 4,100" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.2"/></svg>
-                <svg class="m2-tri m2-tri-4" viewBox="0 0 120 104"><polygon points="60,4 116,100 4,100" fill="rgba(120,190,32,0.07)"/></svg>
                 <span class="m2-particle p1"></span>
                 <span class="m2-particle p2"></span>
                 <span class="m2-particle p3"></span>
@@ -91,7 +121,17 @@
                 </div>
 
                 <div class="m2-brand-lockup">
-                    <span class="m2-rgis-name">RGIS</span>
+                    <!-- Logo vetorial oficial RGIS® (rgis.com.br) -->
+                    <svg class="m2-rgis-svg" viewBox="0 0 100 32" role="img" aria-label="RGIS">
+                        <g fill="currentColor">
+                            <path d="M97.0629 0.34C95.7419 0.34 94.6719 1.414 94.6719 2.734C94.6719 4.051 95.7419 5.125 97.0629 5.125C98.3829 5.125 99.4529 4.051 99.4529 2.734C99.4529 1.414 98.3829 0.34 97.0629 0.34ZM97.0629 5.465C95.5549 5.465 94.3319 4.238 94.3319 2.734C94.3319 1.226 95.5549 0 97.0629 0C98.5659 0 99.7929 1.226 99.7929 2.734C99.7929 4.238 98.5659 5.465 97.0629 5.465Z"/>
+                            <path d="M96.5509 2.61707H97.3789C97.5229 2.61707 97.6989 2.48007 97.7379 2.34007C97.7729 2.20307 97.7579 2.07407 97.6879 1.97307C97.6169 1.87507 97.5079 1.81207 97.3749 1.79707H96.5509V2.61707ZM97.6019 2.82407H97.5939C97.5979 2.82407 97.5979 2.82407 97.6019 2.82407ZM98.1289 3.98807H97.7699L97.7539 3.96507C97.7109 3.89407 97.6909 3.79707 97.6799 3.71907C97.6719 3.65207 97.6719 3.58207 97.6679 3.51507C97.6599 3.27307 97.6519 3.04707 97.4179 2.96907C97.3829 2.95707 97.3009 2.93707 97.2769 2.93707H96.5509V3.98807H96.2109V1.47607H97.3709C97.6249 1.48807 97.8589 1.60907 97.9959 1.80507C98.1169 1.98007 98.1479 2.19107 98.0779 2.40207C98.0079 2.61707 97.8669 2.70307 97.6989 2.78107C97.8399 2.84707 97.9449 2.98007 97.9839 3.14407C98.0119 3.23807 98.0159 3.34007 98.0159 3.43707C98.0199 3.56207 98.0229 3.68007 98.0699 3.78107C98.0739 3.79707 98.0859 3.80807 98.0939 3.82007C98.1129 3.85107 98.1449 3.89007 98.1329 3.94907L98.1289 3.98807Z"/>
+                            <path d="M4.418 5.18001V15H12.074C15.586 15 17.395 12.961 17.395 10.066C17.395 7.10901 15.586 5.18001 12.074 5.18001H4.418ZM12.285 1.03101C18.176 1.03101 22.004 4.49601 22.004 10.066C22.004 14.144 19.75 17.172 16.219 18.465L23.137 30.789H18.008L11.547 19.101H4.418V30.789H0V1.03101H12.285Z"/>
+                            <path d="M25.938 15.8981C25.938 7.21909 32.355 0.574097 40.621 0.574097C45.816 0.574097 50.152 3.1371 52.82 7.3241L49.391 9.82809C47.035 6.53509 44.387 4.9371 40.621 4.9371C34.754 4.9371 30.547 9.54309 30.547 15.8981C30.547 22.2811 34.836 26.8631 40.727 26.8631C46.215 26.8631 49.328 23.4221 49.898 19.3871H40.055V15.2191H54.484C54.547 15.8121 54.566 16.3831 54.566 16.9531C54.566 24.6951 49.477 31.2261 40.727 31.2261C32.438 31.2261 25.938 24.6051 25.938 15.8981Z"/>
+                            <path d="M59.895 1.01208H64.309V30.7891H59.895V1.01208Z"/>
+                            <path d="M73.25 22.0861C74.617 25.0001 77.246 27.0861 81.117 27.0861C84.422 27.0861 86.988 25.4371 86.988 22.8321C86.988 20.3321 84.715 19.2341 80.508 17.8281C75.082 16.0121 70.813 14.1251 70.852 8.86309C70.895 3.42209 75.816 0.574097 80.57 0.574097C85.852 0.574097 89.215 3.53509 90.816 6.71109L87.387 9.21109C86.168 6.91009 83.852 4.7621 80.57 4.7621C77.859 4.7621 75.293 6.2071 75.293 8.8401C75.293 11.4731 77.625 12.1721 81.664 13.5971C86.988 15.4841 91.426 17.0191 91.426 22.7851C91.426 28.4411 86.105 31.2261 81.203 31.2261C75.605 31.2261 71.59 28.2461 69.949 24.4731L73.25 22.0861Z"/>
+                        </g>
+                    </svg>
                     <span class="m2-brand-divider" aria-hidden="true"></span>
                     <h1 class="m2-leroy-name">Leroy Merlin</h1>
                 </div>
@@ -257,6 +297,6 @@
     <!-- Toast de feedback -->
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    <script src="app.js?v=20261220_lm2"></script>
+    <script src="app.js?v=20261220_lm4"></script>
 </body>
 </html>

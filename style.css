@@ -217,10 +217,48 @@ select,
     --lm-bright: #98DE3B;
     --lm-dark: #4F8412;
     --lm-deep: #142E07;
+    position: relative;
     min-height: 100vh;
     display: grid;
-    grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+    grid-template-columns: 1fr 1fr;
     background: #F4F7F2;
+}
+
+/* Destaque superior exato na divisória 50%/50%: "Samack" (verde/branco) | "RGIS 697" (branco/verde) */
+.m2-top-brand {
+    position: absolute;
+    top: 22px;
+    left: 0;
+    right: 0;
+    z-index: 12;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: baseline;
+    pointer-events: none;
+    user-select: none;
+    animation: m2FadeRise 0.6s ease both;
+}
+
+.m2-top-samack {
+    text-align: right;
+    padding-right: 10px;
+    font-size: clamp(24px, 2.3vw, 34px);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: #FFFFFF;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
+}
+
+.m2-top-rgis {
+    text-align: left;
+    padding-left: 10px;
+    font-size: clamp(24px, 2.3vw, 34px);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    color: #569213;
+    text-shadow: 0 2px 12px rgba(120, 190, 32, 0.16);
 }
 
 .m2-left {
@@ -228,11 +266,79 @@ select,
     overflow: hidden;
     background: linear-gradient(148deg, #091A03 0%, #163808 44%, #2B5E10 78%, #478316 100%);
     color: #fff;
-    padding: clamp(32px, 4.5vw, 60px);
+    padding: 72px clamp(32px, 4.5vw, 60px) 28px;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
+}
+
+/* === MODELO A: MARQUEE TIPOGRÁFICO CINÉTICO (VALORES OFICIAIS LEROY MERLIN / ADEO) === */
+.val-marquee-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 26px 0;
+    overflow: hidden;
+    pointer-events: none;
+    transform: rotate(-7deg) scale(1.18);
+    mask-image: radial-gradient(ellipse 92% 84% at 50% 50%, rgba(0, 0, 0, 0.95) 38%, transparent 98%);
+    -webkit-mask-image: radial-gradient(ellipse 92% 84% at 50% 50%, rgba(0, 0, 0, 0.95) 38%, transparent 98%);
+}
+
+.val-row {
+    display: flex;
+    width: max-content;
+    white-space: nowrap;
+    font-size: clamp(30px, 3.6vw, 52px);
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    line-height: 1;
+    text-transform: uppercase;
+    user-select: none;
+}
+
+.val-track {
+    display: inline-flex;
+    align-items: center;
+    gap: 28px;
+    padding-right: 28px;
+}
+
+.val-row.solid { color: rgba(208, 248, 140, 0.12); }
+
+.val-row.outline {
+    color: transparent;
+    -webkit-text-stroke: 1.4px rgba(196, 244, 120, 0.22);
+}
+
+.val-row.soft { color: rgba(255, 255, 255, 0.08); }
+
+.val-sep {
+    display: inline-block;
+    width: 0;
+    height: 0;
+    border-left: 7px solid transparent;
+    border-right: 7px solid transparent;
+    border-bottom: 12px solid rgba(152, 222, 59, 0.3);
+    vertical-align: middle;
+}
+
+.val-row.dir-l { animation: valMarqueeLeft var(--dur, 38s) linear infinite; }
+.val-row.dir-r { animation: valMarqueeRight var(--dur, 42s) linear infinite; }
+
+.m2-hero-center::before {
+    content: "";
+    position: absolute;
+    width: 430px;
+    height: 430px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(16, 42, 6, 0.62) 0%, rgba(16, 42, 6, 0.28) 48%, transparent 72%);
+    z-index: -1;
+    pointer-events: none;
 }
 
 /* Auroras fluidas em tons oficiais Leroy Merlin */
@@ -426,14 +532,12 @@ select,
     animation: m2FadeRise 0.7s ease both;
 }
 
-.m2-rgis-name {
-    font-size: clamp(24px, 2.2vw, 32px);
-    font-weight: 900;
-    letter-spacing: 0.36em;
-    padding-left: 0.36em;
-    color: #C9F385;
-    text-transform: uppercase;
-    text-shadow: 0 4px 20px rgba(120, 190, 32, 0.45);
+.m2-rgis-svg {
+    display: block;
+    width: clamp(112px, 10vw, 148px);
+    height: auto;
+    color: #D6F8A0;
+    filter: drop-shadow(0 6px 20px rgba(120, 190, 32, 0.35));
 }
 
 .m2-brand-divider {
@@ -457,7 +561,7 @@ select,
 /* --- COLUNA DIREITA: IMPORTAR RELATÓRIOS CSV ANIMADO --- */
 .m2-right {
     position: relative;
-    padding: clamp(24px, 3.8vw, 48px);
+    padding: 72px clamp(24px, 3.8vw, 48px) 24px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -889,9 +993,31 @@ select,
     50% { box-shadow: 0 0 0 5px rgba(120, 190, 32, 0); }
 }
 
+@keyframes valMarqueeLeft {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+@keyframes valMarqueeRight {
+    from { transform: translateX(-50%); }
+    to { transform: translateX(0); }
+}
+
 @media (max-width: 960px) {
     #upload-view { grid-template-columns: 1fr; }
-    .m2-left { padding: 38px 20px; }
+    .m2-top-brand {
+        top: 18px;
+        display: flex;
+        justify-content: center;
+        align-items: baseline;
+        gap: 8px;
+    }
+    .m2-top-samack { padding-right: 0; font-size: 22px; }
+    .m2-top-rgis { padding-left: 0; font-size: 22px; color: #C9F385; text-shadow: 0 3px 14px rgba(0, 0, 0, 0.3); }
+    .m2-left { padding: 72px 20px 38px; }
+    .m2-right { padding: 28px 16px 34px; }
+    .val-marquee-bg { transform: rotate(-5deg) scale(1.22); }
+    .val-row { font-size: 26px; }
 }
 
 @media (max-width: 520px) {
