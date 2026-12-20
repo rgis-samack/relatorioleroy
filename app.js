@@ -669,7 +669,7 @@
         closeFilesModal();
         clearErrors();
         elAppContent.style.display = 'none';
-        elUploadView.style.display = 'block';
+        elUploadView.style.display = '';
         document.title = 'Análises RGIS · Leroy Merlin';
     }
 

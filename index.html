@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Análises RGIS · Leroy Merlin</title>
     <meta name="description" content="Dashboard client-side de Análise de Itens e Valor RGIS / Leroy Merlin. Processamento 100% local no navegador.">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23800020'/%3E%3Crect x='14' y='34' width='8' height='16' rx='2' fill='%23fff'/%3E%3Crect x='28' y='22' width='8' height='28' rx='2' fill='%23fff'/%3E%3Crect x='42' y='14' width='8' height='36' rx='2' fill='%23fff'/%3E%3C/svg%3E">
-    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff'/%3E%3Cpolygon points='32,12 56,50 8,50' fill='%2378BE20'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css?v=20261220_lm2">
 </head>
 <body>
 
@@ -39,100 +39,117 @@
         </div>
     </div>
 
-    <!-- TELA INICIAL DE UPLOAD -->
+    <!-- TELA INICIAL DE UPLOAD (IDENTIDADE OFICIAL LEROY MERLIN + ANIMAÇÕES) -->
     <div id="upload-view">
-        <header class="hero">
-            <div class="hero-inner">
-                <div>
-                    <div class="eyebrow">Samack RGIS Aracaju-SE · D 697 · Leroy Merlin</div>
-                    <h1>Análises RGIS</h1>
-                    <div class="hero-sub">Envie 1 ou 2 arquivos CSV para gerar o dashboard instantaneamente no navegador</div>
-                </div>
-                <div class="hero-actions">
-                    <span class="privacy-pill" title="Nenhum dado do CSV é enviado para servidores ou para o GitHub">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        <section class="m2-left">
+            <!-- Camadas de fundo animadas na paleta verde oficial Leroy Merlin (#78BE20) -->
+            <div class="m2-aurora m2-aurora-1" aria-hidden="true"></div>
+            <div class="m2-aurora m2-aurora-2" aria-hidden="true"></div>
+            <div class="m2-aurora m2-aurora-3" aria-hidden="true"></div>
+            <div class="m2-grid-bg" aria-hidden="true"></div>
+            <div class="m2-beam" aria-hidden="true"></div>
+
+            <!-- Silhuetas triangulares arquitetônicas inspiradas no logo Leroy Merlin -->
+            <div class="m2-geo-layer" aria-hidden="true">
+                <svg class="m2-tri m2-tri-1" viewBox="0 0 120 104"><polygon points="60,4 116,100 4,100" fill="none" stroke="rgba(164,227,76,0.22)" stroke-width="1.5"/></svg>
+                <svg class="m2-tri m2-tri-2" viewBox="0 0 120 104"><polygon points="60,4 116,100 4,100" fill="rgba(120,190,32,0.09)"/></svg>
+                <svg class="m2-tri m2-tri-3" viewBox="0 0 120 104"><polygon points="60,4 116,100 4,100" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.2"/></svg>
+                <svg class="m2-tri m2-tri-4" viewBox="0 0 120 104"><polygon points="60,4 116,100 4,100" fill="rgba(120,190,32,0.07)"/></svg>
+                <span class="m2-particle p1"></span>
+                <span class="m2-particle p2"></span>
+                <span class="m2-particle p3"></span>
+                <span class="m2-particle p4"></span>
+                <span class="m2-particle p5"></span>
+                <span class="m2-particle p6"></span>
+            </div>
+
+            <!-- Bloco central limpo: Logo oficial animada + RGIS + Leroy Merlin -->
+            <div class="m2-hero-center">
+                <div class="m2-logo-stage">
+                    <span class="m2-logo-ring r1" aria-hidden="true"></span>
+                    <span class="m2-logo-ring r2" aria-hidden="true"></span>
+                    <div class="m2-logo-card">
+                        <span class="m2-logo-sheen" aria-hidden="true"></span>
+                        <!-- Logo vetorial oficial Leroy Merlin (Wikimedia Commons) -->
+                        <svg class="m2-logo-svg" viewBox="4 2 181 110" role="img" aria-label="Leroy Merlin">
+                            <polygon class="lm-tri-fill" fill="#78BE20" points="24.689,109.878 163.222,109.878 94.323,40.98"/>
+                            <g class="lm-letters" fill="#000000">
+                                <polygon points="22.042,106.49 32.835,95.961 29.24,92.274 22.461,98.89 10.519,86.646 6.504,90.563"/>
+                                <polygon points="35.204,93.563 46.263,82.771 43.226,79.66 36.204,86.51 32.832,83.053 38.459,77.563 35.281,74.308 29.654,79.795 26.765,76.834 33.556,70.207 30.521,67.097 19.497,77.853"/>
+                                <path d="M71.401,42.402c-4.46-4.572-12.197-4.025-15.923-0.389c-3.727,3.636-5.629,10.886-0.366,16.281c5.781,5.925,12.659,3.773,16.386,0.139C76.993,53.072,75.037,46.129,71.401,42.402z M68.123,55.302c-2.467,2.407-5.483,1.754-8.929-1.779c-2.896-2.968-2.722-5.95-0.616-8.005c1.448-1.413,4.389-2.677,7.888,0.91C70.458,50.52,70.59,52.895,68.123,55.302z"/>
+                                <polygon points="83.84,46.199 87.92,42.217 81.782,35.926 78.108,20.64 73.431,25.204 75.864,33.876 67.644,30.849 63.234,35.151 77.248,39.651"/>
+                                <path d="M62.086,67.447c0,0-9.93-3.388-10.402-3.306c-0.153,0.025,2.133-6.058-3.003-8.754c0,0-3.811-2.063-7.625,1.402L32.927,64.8l15.671,15.782l4.146-4.045l-8.48-8.69l13.708,3.614L62.086,67.447z M46.706,65.28c-2.304,2.244-2.615,2.421-2.615,2.421s-3.612-3.702-3.74-3.833s2.583-2.455,3.01-2.872c0.181-0.177,1.869-1.278,3.266,0.153C46.627,61.149,49.009,63.032,46.706,65.28z"/>
+                                <polygon points="82.574,23.652 78.948,19.996 94.778,4.295 99.959,9.518 94.256,20.742 105.883,15.491 110.868,20.518 95.038,36.219 91.217,32.367 99.573,24.08 88.142,29.266 85.779,26.883 91.092,15.463"/>
+                                <polygon points="110.06,51.364 99.084,40.299 114.915,24.598 125.922,35.696 122.724,38.868 115.828,31.916 113.249,34.473 118.688,39.957 115.358,43.259 109.952,37.808 106.492,41.239 113.323,48.126"/>
+                                <polygon points="146.253,56.194 150.332,60.308 138.353,72.188 145.054,78.942 141.202,82.765 130.422,71.896"/>
+                                <polygon points="144.051,85.638 159.882,69.937 163.864,73.951 148.033,89.651"/>
+                                <polygon points="155.252,96.933 151.528,93.178 167.36,77.478 172.767,82.926 168.147,99.228 178.626,88.834 182.252,92.49 166.422,108.19 161.694,103.426 165.765,86.312"/>
+                                <path d="M139.099,48.981l-9.615-9.695L113.62,54.955l4.079,4.112l8.649-8.578l-3.113,14.16l4.176,4.211c0,0,3.292-10.129,3.393-10.551c0,0,3.567,1.965,7.481-1.4C138.285,56.909,142.039,53.251,139.099,48.981z M133.228,53.573c0,0-2.021,1.357-3.802-0.438l-2.782-2.938c0,0,3.361-3.334,3.785-3.755c0,0,2.59,2.612,2.914,2.938C133.666,49.706,135.708,51.242,133.228,53.573z"/>
+                            </g>
                         </svg>
-                        100% Local · Sem Upload Externo
-                    </span>
+                    </div>
+                </div>
+
+                <div class="m2-brand-lockup">
+                    <span class="m2-rgis-name">RGIS</span>
+                    <span class="m2-brand-divider" aria-hidden="true"></span>
+                    <h1 class="m2-leroy-name">Leroy Merlin</h1>
                 </div>
             </div>
-        </header>
+        </section>
 
-        <main class="wrap upload-wrap">
-            <section class="card upload-main-card">
-                <div class="upload-top">
-                    <div class="upload-top-left">
-                        <div class="upload-icon-badge" aria-hidden="true">
-                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                                <polyline points="14 2 14 8 20 8"></polyline>
-                                <line x1="12" y1="18" x2="12" y2="12"></line>
-                                <polyline points="9 15 12 12 15 15"></polyline>
-                            </svg>
+        <section class="m2-right">
+            <div class="m2-panel">
+                <h2>Importar Relatórios CSV</h2>
+                <p class="m2-panel-sub">Escolha os dois arquivos juntos ou apenas um para consulta rápida. Nada é salvo na nuvem.</p>
+
+                <div class="m2-drop-animated">
+                    <div class="m2-drop-hero">
+                        <div class="m2-drop-icon-stage" aria-hidden="true">
+                            <span class="m2-icon-pulse ip1"></span>
+                            <span class="m2-icon-pulse ip2"></span>
+                            <div class="m2-drop-icon">
+                                <svg class="m2-upload-svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <g class="m2-arrow-bounce">
+                                        <polyline points="17 8 12 3 7 8"></polyline>
+                                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                                    </g>
+                                </svg>
+                            </div>
                         </div>
-                        <div>
-                            <h2 class="upload-heading">Carregar Relatórios CSV</h2>
-                            <p class="upload-desc">Selecione os <b>2 arquivos juntos</b>, envie <b>apenas 1</b> para análise rápida, ou arraste e solte em qualquer lugar da tela.</p>
-                        </div>
+                        <strong class="m2-drop-title">Arraste e solte seus arquivos CSV aqui</strong>
+                        <div class="m2-drop-note">Suporta <code>LERONENG_XXXX.csv</code> e <code>ResumoArea.csv</code></div>
+                        <button type="button" class="m2-btn-main" id="btn-select-multi">
+                            <span class="m2-btn-shimmer" aria-hidden="true"></span>
+                            <span>Selecionar 1 ou 2 CSVs</span>
+                        </button>
                     </div>
-                    <button type="button" class="btn-primary-hero" id="btn-select-multi">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                            <polyline points="17 8 12 3 7 8"></polyline>
-                            <line x1="12" y1="3" x2="12" y2="15"></line>
-                        </svg>
-                        <span>Selecionar 1 ou 2 CSVs</span>
-                    </button>
                 </div>
 
                 <div class="upload-error" id="upload-error" role="alert" hidden></div>
 
-                <div class="upload-slots">
-                    <button type="button" class="slot-card" id="slot-itens" data-slot="itens">
-                        <div class="slot-head">
-                            <span class="slot-badge">Itens</span>
-                            <span class="slot-optional">Envie só este ou os dois</span>
-                        </div>
-                        <div class="slot-title">Análise de Itens</div>
-                        <div class="slot-example">Ex.: <code>LERONENG_0050_20260609.csv</code></div>
-                        <div class="slot-cols">Colunas: <code>Area;Range;Deposito;EAN;LM;Descricao;Qtd</code></div>
-                        <div class="slot-cta">Clique ou solte o arquivo CSV aqui</div>
-                    </button>
+                <div class="m2-or">ou clique por tipo</div>
 
-                    <button type="button" class="slot-card" id="slot-valor" data-slot="valor">
-                        <div class="slot-head">
-                            <span class="slot-badge">Valor</span>
-                            <span class="slot-optional">Envie só este ou os dois</span>
-                        </div>
-                        <div class="slot-title">Análise de Valor</div>
-                        <div class="slot-example">Ex.: <code>ResumoArea.csv</code></div>
-                        <div class="slot-cols">Colunas: <code>Area;Quantidade;Valor;Range</code></div>
-                        <div class="slot-cta">Clique ou solte o arquivo CSV aqui</div>
+                <div class="m2-slots">
+                    <button type="button" class="m2-slot slot-card" id="slot-itens" data-slot="itens">
+                        <span class="m2-slot-tag">Itens</span>
+                        <strong>Análise de Itens</strong>
+                        <small>Area · Range · Deposito · EAN · LM · Descricao · Qtd</small>
+                    </button>
+                    <button type="button" class="m2-slot slot-card" id="slot-valor" data-slot="valor">
+                        <span class="m2-slot-tag">Valor</span>
+                        <strong>Análise de Valor</strong>
+                        <small>Area · Quantidade · Valor · Range</small>
                     </button>
                 </div>
 
-                <div class="upload-benefits">
-                    <div class="benefit-item">
-                        <span class="benefit-dot"></span>
-                        Sem senha e sem instalação
-                    </div>
-                    <div class="benefit-item">
-                        <span class="benefit-dot"></span>
-                        Detecção automática do tipo de CSV e codificação (UTF-8 / Windows-1252)
-                    </div>
-                    <div class="benefit-item">
-                        <span class="benefit-dot"></span>
-                        Privacidade total: ao fechar a aba, os dados desaparecem
-                    </div>
-                    <div class="benefit-item">
-                        <span class="benefit-dot"></span>
-                        Mesmo dashboard e impressão A4 Paisagem
-                    </div>
+                <div class="m2-footer-note">
+                    <span class="m2-live-privacy"><span class="m2-live-dot" aria-hidden="true"></span>Dados somem ao fechar a aba</span>
+                    <span>Anti-cópia ativo</span>
                 </div>
-            </section>
-        </main>
+            </div>
+        </section>
     </div>
 
     <!-- DASHBOARD (LAYOUT IDÊNTICO AO LERONENG) -->
@@ -240,6 +257,6 @@
     <!-- Toast de feedback -->
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    <script src="app.js"></script>
+    <script src="app.js?v=20261220_lm2"></script>
 </body>
 </html>
