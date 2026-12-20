@@ -574,8 +574,8 @@
                     };
 
                     lastLoadedType = parsed.type;
-                    const label = parsed.type === 'itens' ? 'Análise de Itens' : 'Análise de Valor';
-                    const verb = isReplace ? 'substituída' : 'carregada';
+                    const label = parsed.type === 'itens' ? 'LERONENG' : 'ResumoArea';
+                    const verb = isReplace ? 'substituído' : 'carregado';
                     summaries.push(`${label} ${verb} (${fmtInt(parsed.records.length)} registros)`);
                 } catch (err) {
                     errors.push(err && err.message ? err.message : `Erro ao processar "${file.name}".`);
@@ -610,7 +610,7 @@
             if (state.tab === 'itens' && !hasItens) state.tab = 'valor';
             else if (state.tab === 'valor' && !hasValor) state.tab = 'itens';
             else if (validFiles.length === 1 && !elFilesModal.hidden) state.tab = lastLoadedType;
-            else if (validFiles.length === 1 && summaries.some((s) => s.includes('carregada'))) state.tab = lastLoadedType;
+            else if (validFiles.length === 1 && summaries.some((s) => s.includes('carregado'))) state.tab = lastLoadedType;
         }
 
         state.page = 1;
@@ -654,7 +654,7 @@
         renderHeaderControls();
         render();
         renderFilesModal();
-        showToast(type === 'itens' ? 'Análise de Itens removida.' : 'Análise de Valor removida.', false);
+        showToast(type === 'itens' ? 'LERONENG removido.' : 'ResumoArea removido.', false);
     }
 
     function resetToUploadView() {
@@ -701,7 +701,7 @@
             const missingType = hasItens ? 'valor' : 'itens';
             btnAddMissing.hidden = false;
             btnAddMissing.classList.add('is-highlight');
-            btnAddMissing.textContent = missingType === 'valor' ? '+ Adicionar Valor' : '+ Adicionar Itens';
+            btnAddMissing.textContent = missingType === 'valor' ? '+ Adicionar ResumoArea' : '+ Adicionar LERONENG';
             btnAddMissing.onclick = () => (missingType === 'valor' ? inputValor : inputItens).click();
         } else {
             btnAddMissing.hidden = true;
@@ -739,8 +739,8 @@
         };
 
         elModalFilesList.innerHTML =
-            makeRow('itens', 'Análise de Itens', 'Ex.: LERONENG_0050_20260609.csv') +
-            makeRow('valor', 'Análise de Valor', 'Ex.: ResumoArea.csv');
+            makeRow('itens', 'LERONENG', 'Ex.: LERONENG_0050_20260609.csv') +
+            makeRow('valor', 'ResumoArea', 'Ex.: ResumoArea.csv');
 
         elModalFilesList.querySelectorAll('button[data-action="pick"]').forEach((btn) => {
             btn.onclick = () => {
@@ -809,7 +809,7 @@
         const tab = state.tab;
         elAppContent.setAttribute('data-tab', tab);
         document.getElementById('print-tab-badge').textContent =
-            tab === 'itens' ? 'Análise de Itens' : 'Análise de Valor';
+            tab === 'itens' ? 'LERONENG' : 'ResumoArea';
         document.getElementById('btn-tab-itens').classList.toggle('active', tab === 'itens');
         document.getElementById('btn-tab-valor').classList.toggle('active', tab === 'valor');
         document.getElementById('search-input').placeholder = SEARCH_PLACEHOLDER[tab];
