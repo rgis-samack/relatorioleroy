@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análises RGIS · Leroy Merlin</title>
+    <meta name="description" content="Dashboard client-side de Análise de Itens e Valor RGIS / Leroy Merlin. Processamento 100% local no navegador.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23800020'/%3E%3Crect x='14' y='34' width='8' height='16' rx='2' fill='%23fff'/%3E%3Crect x='28' y='22' width='8' height='28' rx='2' fill='%23fff'/%3E%3Crect x='42' y='14' width='8' height='36' rx='2' fill='%23fff'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Input oculto único (múltiplos arquivos) -->
+    <input type="file" id="csv-input-multi" accept=".csv,.txt,text/csv,text/plain" multiple hidden>
+    <input type="file" id="csv-input-itens" accept=".csv,.txt,text/csv,text/plain" hidden>
+    <input type="file" id="csv-input-valor" accept=".csv,.txt,text/csv,text/plain" hidden>
+
+    <!-- Overlay global de Drag & Drop -->
+    <div id="drag-overlay" aria-hidden="true">
+        <div class="drag-box">
+            <div class="drag-icon">
+                <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+            </div>
+            <h2>Solte 1 ou 2 arquivos CSV aqui</h2>
+            <p>Reconhecimento automático de Análise de Itens e Análise de Valor · 100% local</p>
+        </div>
+    </div>
+
+    <!-- Overlay de carregamento para CSVs grandes -->
+    <div id="loading-overlay" hidden aria-live="polite">
+        <div class="loading-box">
+            <div class="spinner"></div>
+            <div class="loading-title" id="loading-title">Processando arquivo CSV...</div>
+            <div class="loading-sub" id="loading-sub">Os dados ficam somente na memória do seu navegador.</div>
+        </div>
+    </div>
+
+    <!-- TELA INICIAL DE UPLOAD -->
+    <div id="upload-view">
+        <header class="hero">
+            <div class="hero-inner">
+                <div>
+                    <div class="eyebrow">Samack RGIS Aracaju-SE · D 697 · Leroy Merlin</div>
+                    <h1>Análises RGIS</h1>
+                    <div class="hero-sub">Envie 1 ou 2 arquivos CSV para gerar o dashboard instantaneamente no navegador</div>
+                </div>
+                <div class="hero-actions">
+                    <span class="privacy-pill" title="Nenhum dado do CSV é enviado para servidores ou para o GitHub">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                        100% Local · Sem Upload Externo
+                    </span>
+                </div>
+            </div>
+        </header>
+
+        <main class="wrap upload-wrap">
+            <section class="card upload-main-card">
+                <div class="upload-top">
+                    <div class="upload-top-left">
+                        <div class="upload-icon-badge" aria-hidden="true">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="12" y1="18" x2="12" y2="12"></line>
+                                <polyline points="9 15 12 12 15 15"></polyline>
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 class="upload-heading">Carregar Relatórios CSV</h2>
+                            <p class="upload-desc">Selecione os <b>2 arquivos juntos</b>, envie <b>apenas 1</b> para análise rápida, ou arraste e solte em qualquer lugar da tela.</p>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-primary-hero" id="btn-select-multi">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <span>Selecionar 1 ou 2 CSVs</span>
+                    </button>
+                </div>
+
+                <div class="upload-error" id="upload-error" role="alert" hidden></div>
+
+                <div class="upload-slots">
+                    <button type="button" class="slot-card" id="slot-itens" data-slot="itens">
+                        <div class="slot-head">
+                            <span class="slot-badge">Itens</span>
+                            <span class="slot-optional">Envie só este ou os dois</span>
+                        </div>
+                        <div class="slot-title">Análise de Itens</div>
+                        <div class="slot-example">Ex.: <code>LERONENG_0050_20260609.csv</code></div>
+                        <div class="slot-cols">Colunas: <code>Area;Range;Deposito;EAN;LM;Descricao;Qtd</code></div>
+                        <div class="slot-cta">Clique ou solte o arquivo CSV aqui</div>
+                    </button>
+
+                    <button type="button" class="slot-card" id="slot-valor" data-slot="valor">
+                        <div class="slot-head">
+                            <span class="slot-badge">Valor</span>
+                            <span class="slot-optional">Envie só este ou os dois</span>
+                        </div>
+                        <div class="slot-title">Análise de Valor</div>
+                        <div class="slot-example">Ex.: <code>ResumoArea.csv</code></div>
+                        <div class="slot-cols">Colunas: <code>Area;Quantidade;Valor;Range</code></div>
+                        <div class="slot-cta">Clique ou solte o arquivo CSV aqui</div>
+                    </button>
+                </div>
+
+                <div class="upload-benefits">
+                    <div class="benefit-item">
+                        <span class="benefit-dot"></span>
+                        Sem senha e sem instalação
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-dot"></span>
+                        Detecção automática do tipo de CSV e codificação (UTF-8 / Windows-1252)
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-dot"></span>
+                        Privacidade total: ao fechar a aba, os dados desaparecem
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-dot"></span>
+                        Mesmo dashboard e impressão A4 Paisagem
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- DASHBOARD (LAYOUT IDÊNTICO AO LERONENG) -->
+    <div id="app-content" data-tab="itens" style="display:none;">
+        <header class="hero">
+            <div class="hero-inner">
+                <div>
+                    <div class="eyebrow" id="hero-eyebrow">Samack RGIS Aracaju-SE · D 697</div>
+                    <h1>Análises RGIS</h1>
+                    <div class="hero-sub" id="hero-sub"></div>
+                </div>
+                <div class="hero-actions">
+                    <span class="print-only print-tab-badge" id="print-tab-badge">Análise de Itens</span>
+                    <div class="hero-tabs" id="nav-tabs">
+                        <button class="tab-btn active" id="btn-tab-itens" type="button">Análise de Itens</button>
+                        <button class="tab-btn" id="btn-tab-valor" type="button">Análise de Valor</button>
+                    </div>
+                    <button class="action-pill" id="btn-add-missing" type="button" hidden>+ Adicionar 2º CSV</button>
+                    <button class="action-pill" id="btn-open-files" type="button" title="Adicionar, substituir ou remover arquivos CSV">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                        <span>Arquivos</span>
+                        <span class="count-badge" id="files-count-badge">1</span>
+                    </button>
+                    <button class="print-btn" id="btn-print" type="button" title="Imprimir em A4 Paisagem">🖨 Imprimir</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="wrap">
+            <section class="kpis" id="kpis"></section>
+
+            <section class="mid-grid">
+                <div class="card">
+                    <div class="card-head">
+                        <div class="card-title">Filtrar por Setor <span style="font-weight:400;color:var(--faint)" id="sel-txt">(todos ativos)</span></div>
+                        <button class="clear-btn" id="btn-clear" type="button" disabled>Limpar</button>
+                    </div>
+                    <div class="chips" id="sector-chips"></div>
+                    <div class="print-only print-filter-meta" id="print-filter-meta"></div>
+                </div>
+                <div class="card">
+                    <div class="card-head">
+                        <div class="card-title" id="chart-title">Top 6 Setores</div>
+                        <span style="font-size:11px;color:var(--faint)">Atualiza ao filtrar</span>
+                    </div>
+                    <div class="chart-body" id="chart-body"></div>
+                </div>
+            </section>
+
+            <section class="card" style="overflow:hidden;">
+                <div class="toolbar">
+                    <label class="len-ctrl">
+                        Mostrar
+                        <select id="page-size">
+                            <option value="10">10</option>
+                            <option value="25">25</option>
+                            <option value="50" selected>50</option>
+                            <option value="100">100</option>
+                            <option value="250">250</option>
+                        </select>
+                        resultados por página
+                    </label>
+                    <input class="search" id="search-input" type="search" placeholder="Pesquisar área, EAN, LM ou descrição..." />
+                </div>
+                <div class="mobile-hint">⇄ Deslize a tabela lateralmente para visualizar todas as colunas.</div>
+                <div class="table-scroll">
+                    <table>
+                        <colgroup id="colgroup"></colgroup>
+                        <thead id="thead"></thead>
+                        <tbody id="tbody"></tbody>
+                    </table>
+                </div>
+                <div class="footer">
+                    <div id="pg-info"></div>
+                    <div class="pg-group" id="pg-ctrl"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal de gerenciamento de arquivos CSV carregados -->
+    <div id="files-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="files-modal-title">
+        <div class="modal-card">
+            <div class="modal-head">
+                <div>
+                    <h3 id="files-modal-title">Arquivos CSV Carregados</h3>
+                    <p>Os arquivos ficam apenas na memória local desta aba.</p>
+                </div>
+                <button type="button" class="modal-close" id="btn-close-modal" aria-label="Fechar">&times;</button>
+            </div>
+            <div class="modal-error" id="modal-error" role="alert" hidden></div>
+            <div class="modal-body" id="modal-files-list"></div>
+            <div class="modal-foot">
+                <button type="button" class="btn-ghost-danger" id="btn-clear-all">Limpar tudo e voltar</button>
+                <div class="modal-foot-right">
+                    <button type="button" class="btn-secondary" id="btn-modal-add-multi">Selecionar CSVs</button>
+                    <button type="button" class="btn-solid" id="btn-modal-done">Concluir</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast de feedback -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
