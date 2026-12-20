@@ -1119,19 +1119,25 @@
             }, true);
         });
 
-        // Dificulta inspeção com DevTools acoplado (sem afetar impressão nem uso normal em celular)
+        // Dificulta inspeção com DevTools acoplado (pausa automaticamente com a aba em segundo plano)
+        const triggerTrap = (() => {
+            try { return new Function('debugger'); } catch (_) { return null; }
+        })();
         const checkDevTools = () => {
+            if (document.hidden || !triggerTrap) return;
             const threshold = 200;
             const widthDiff = window.outerWidth - window.innerWidth;
             const heightDiff = window.outerHeight - window.innerHeight;
             if (window.outerWidth > 0 && window.outerHeight > 0 && (widthDiff > threshold || heightDiff > threshold)) {
-                try {
-                    const trap = new Function('debugger');
-                    trap();
-                } catch (_) {}
+                try { triggerTrap(); } catch (_) {}
             }
         };
-        setInterval(checkDevTools, 1200);
+        setInterval(checkDevTools, 2500);
+
+        // Pausa todas as animações CSS quando a aba não está visível (economiza CPU/GPU/bateria)
+        document.addEventListener('visibilitychange', () => {
+            document.body.classList.toggle('tab-hidden', document.hidden);
+        });
     }
 
     activateAntiCopyProtection();

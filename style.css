@@ -174,20 +174,6 @@ select,
     font-weight: 700;
 }
 
-.privacy-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    background: rgba(255, 255, 255, 0.14);
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    color: #fff;
-    font-size: 12px;
-    font-weight: 600;
-    padding: 7px 14px;
-    border-radius: 999px;
-    white-space: nowrap;
-}
-
 /* --- CONTAINER PRINCIPAL --- */
 .wrap {
     width: 100%;
@@ -197,10 +183,6 @@ select,
     display: flex;
     flex-direction: column;
     gap: 12px;
-}
-
-.upload-wrap {
-    max-width: 1040px;
 }
 
 .card {
@@ -261,9 +243,17 @@ select,
     text-shadow: 0 2px 12px rgba(120, 190, 32, 0.16);
 }
 
+/* Pausa automática quando a aba fica em segundo plano (zero gasto de CPU/GPU ocioso) */
+body.tab-hidden #upload-view *,
+body.tab-hidden #upload-view *::before,
+body.tab-hidden #upload-view *::after {
+    animation-play-state: paused !important;
+}
+
 .m2-left {
     position: relative;
     overflow: hidden;
+    contain: layout style paint;
     background: linear-gradient(148deg, #091A03 0%, #163808 44%, #2B5E10 78%, #478316 100%);
     color: #fff;
     padding: 72px clamp(32px, 4.5vw, 60px) 28px;
@@ -273,7 +263,17 @@ select,
     text-align: center;
 }
 
-/* === MODELO A: MARQUEE TIPOGRÁFICO CINÉTICO (VALORES OFICIAIS LEROY MERLIN / ADEO) === */
+/* Vinheta estática (substitui mask-image caro por quadro sobre os marquees e a malha) */
+.m2-left::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(ellipse 88% 82% at 50% 50%, transparent 46%, rgba(8, 22, 3, 0.58) 100%);
+}
+
+/* === MODELO A: MARQUEE TIPOGRÁFICO CINÉTICO (GPU COMPOSITOR PURO, SEM MASK-IMAGE) === */
 .val-marquee-bg {
     position: absolute;
     inset: 0;
@@ -283,10 +283,9 @@ select,
     justify-content: space-between;
     padding: 26px 0;
     overflow: hidden;
+    contain: layout style paint;
     pointer-events: none;
-    transform: rotate(-7deg) scale(1.18);
-    mask-image: radial-gradient(ellipse 92% 84% at 50% 50%, rgba(0, 0, 0, 0.95) 38%, transparent 98%);
-    -webkit-mask-image: radial-gradient(ellipse 92% 84% at 50% 50%, rgba(0, 0, 0, 0.95) 38%, transparent 98%);
+    transform: rotate(-7deg) scale(1.16) translateZ(0);
 }
 
 .val-row {
@@ -299,6 +298,8 @@ select,
     line-height: 1;
     text-transform: uppercase;
     user-select: none;
+    will-change: transform;
+    backface-visibility: hidden;
 }
 
 .val-track {
@@ -341,112 +342,81 @@ select,
     pointer-events: none;
 }
 
-/* Auroras fluidas em tons oficiais Leroy Merlin */
+/* Auroras suaves sem filter:blur (gradiente radial já é macio e custa ~0% de GPU/CPU) */
 .m2-aurora {
     position: absolute;
     border-radius: 50%;
     pointer-events: none;
-    filter: blur(42px);
+    will-change: transform;
 }
 
 .m2-aurora-1 {
-    width: 460px;
-    height: 460px;
-    top: -150px;
-    right: -130px;
-    background: radial-gradient(circle, rgba(120, 190, 32, 0.42), transparent 68%);
+    width: 520px;
+    height: 520px;
+    top: -180px;
+    right: -160px;
+    background: radial-gradient(circle, rgba(120, 190, 32, 0.38) 0%, rgba(120, 190, 32, 0.14) 38%, transparent 72%);
     animation: m2AuroraA 12s ease-in-out infinite;
 }
 
 .m2-aurora-2 {
-    width: 390px;
-    height: 390px;
-    bottom: -130px;
-    left: -110px;
-    background: radial-gradient(circle, rgba(152, 222, 59, 0.28), transparent 70%);
+    width: 440px;
+    height: 440px;
+    bottom: -155px;
+    left: -135px;
+    background: radial-gradient(circle, rgba(152, 222, 59, 0.25) 0%, rgba(152, 222, 59, 0.09) 40%, transparent 72%);
     animation: m2AuroraB 15s ease-in-out infinite;
 }
 
 .m2-aurora-3 {
-    width: 320px;
-    height: 320px;
-    top: 40%;
-    left: 28%;
-    background: radial-gradient(circle, rgba(120, 190, 32, 0.22), transparent 66%);
+    width: 360px;
+    height: 360px;
+    top: 38%;
+    left: 26%;
+    background: radial-gradient(circle, rgba(120, 190, 32, 0.18) 0%, rgba(120, 190, 32, 0.06) 40%, transparent 72%);
     animation: m2AuroraC 10s ease-in-out infinite;
 }
 
-/* Malha arquitetônica em movimento lento */
+/* Malha arquitetônica em movimento lento (sem mask-image — vinheta vem de .m2-left::after) */
 .m2-grid-bg {
     position: absolute;
     inset: -44px;
     background-image:
-        linear-gradient(rgba(182, 236, 98, 0.08) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(182, 236, 98, 0.08) 1px, transparent 1px);
+        linear-gradient(rgba(182, 236, 98, 0.065) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(182, 236, 98, 0.065) 1px, transparent 1px);
     background-size: 44px 44px;
-    mask-image: radial-gradient(circle at 50% 48%, rgba(0, 0, 0, 0.85), transparent 82%);
-    -webkit-mask-image: radial-gradient(circle at 50% 48%, rgba(0, 0, 0, 0.85), transparent 82%);
+    will-change: transform;
     animation: m2GridPan 24s linear infinite;
     pointer-events: none;
 }
 
-/* Feixe diagonal sutil de luz */
+/* Feixe diagonal compacto (4x menos área rasterizada do que inset:-30%) */
 .m2-beam {
     position: absolute;
-    inset: -30%;
-    background: linear-gradient(115deg, transparent 42%, rgba(168, 235, 76, 0.09) 50%, transparent 58%);
-    transform: translateX(-60%);
+    top: -10%;
+    bottom: -10%;
+    left: -45%;
+    width: 45%;
+    background: linear-gradient(105deg, transparent 0%, rgba(168, 235, 76, 0.085) 50%, transparent 100%);
+    will-change: transform, opacity;
     animation: m2BeamSweep 9s ease-in-out infinite;
     pointer-events: none;
 }
 
-/* Camada geométrica triangular (assinatura visual Leroy Merlin) */
+/* Partículas luminosas leves (sem box-shadow caro por partícula) */
 .m2-geo-layer {
     position: absolute;
     inset: 0;
     pointer-events: none;
     overflow: hidden;
+    contain: layout style paint;
 }
 
-.m2-tri {
-    position: absolute;
-    transform-origin: center;
-}
-
-.m2-tri-1 {
-    width: 170px;
-    top: 8%;
-    left: 7%;
-    animation: m2TriFloatA 14s ease-in-out infinite;
-}
-
-.m2-tri-2 {
-    width: 240px;
-    bottom: -24px;
-    right: -30px;
-    animation: m2TriFloatB 17s ease-in-out infinite;
-}
-
-.m2-tri-3 {
-    width: 105px;
-    top: 18%;
-    right: 12%;
-    animation: m2TriFloatB 13s ease-in-out infinite reverse;
-}
-
-.m2-tri-4 {
-    width: 130px;
-    bottom: 14%;
-    left: 11%;
-    animation: m2TriFloatA 16s ease-in-out infinite reverse;
-}
-
-/* Partículas luminosas sutis */
 .m2-particle {
     position: absolute;
     border-radius: 50%;
-    background: rgba(196, 244, 120, 0.72);
-    box-shadow: 0 0 12px rgba(120, 190, 32, 0.75);
+    background: rgba(196, 244, 120, 0.78);
+    will-change: transform, opacity;
     animation: m2RiseParticle 11s linear infinite;
 }
 
@@ -499,10 +469,8 @@ select,
     padding: 36px 38px 28px;
     border-radius: 26px;
     border: 2px solid rgba(255, 255, 255, 0.85);
-    box-shadow:
-        0 26px 60px rgba(0, 0, 0, 0.42),
-        0 0 0 1px rgba(120, 190, 32, 0.3),
-        0 0 42px rgba(120, 190, 32, 0.32);
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.36);
+    will-change: transform;
     animation: m2LogoFloat 4.8s ease-in-out infinite;
 }
 
@@ -510,18 +478,19 @@ select,
     position: absolute;
     inset: 0;
     background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.72) 50%, transparent 70%);
-    transform: translateX(-140%);
+    transform: translate3d(-140%, 0, 0);
+    will-change: transform;
     animation: m2Sheen 5.5s ease-in-out infinite;
     pointer-events: none;
 }
 
+/* SVG rasterizado uma única vez (sem scale aninhado dentro do card que já flutua) */
 .m2-logo-svg {
     display: block;
     width: clamp(195px, 19vw, 255px);
     height: auto;
     position: relative;
     z-index: 1;
-    animation: m2LogoScale 4.8s ease-in-out infinite;
 }
 
 .m2-brand-lockup {
@@ -596,12 +565,13 @@ select,
     line-height: 1.45;
 }
 
-/* Moldura animada ao redor da dropzone */
+/* Moldura animada ao redor da dropzone (camada compacta e isolada via contain) */
 .m2-drop-animated {
     position: relative;
     padding: 2.5px;
     border-radius: 16px;
     overflow: hidden;
+    contain: paint;
     background: #D8E8C4;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -609,10 +579,10 @@ select,
 .m2-drop-animated::before {
     content: "";
     position: absolute;
-    width: 220%;
-    height: 220%;
-    top: -60%;
-    left: -60%;
+    width: 145%;
+    aspect-ratio: 1;
+    top: 50%;
+    left: 50%;
     background: conic-gradient(
         from 0deg,
         transparent 0deg 210deg,
@@ -621,6 +591,7 @@ select,
         #A6EB48 320deg,
         transparent 355deg
     );
+    will-change: transform;
     animation: m2BorderSpin 5.5s linear infinite;
 }
 
@@ -682,12 +653,12 @@ select,
     display: grid;
     place-items: center;
     box-shadow: 0 10px 22px rgba(79, 132, 18, 0.36);
+    will-change: transform;
     animation: m2Bob 2.6s ease-in-out infinite;
 }
 
 .m2-arrow-bounce {
-    transform-origin: 12px 9px;
-    animation: m2ArrowLift 1.8s ease-in-out infinite;
+    /* Mantido estático para evitar re-rasterização do SVG dentro do ícone que já flutua */
 }
 
 .m2-drop-title {
@@ -882,125 +853,116 @@ select,
 }
 
 .m2-live-dot {
+    position: relative;
     width: 7px;
     height: 7px;
     border-radius: 50%;
     background: #78BE20;
-    animation: m2LivePulse 2.2s ease-in-out infinite;
 }
 
-/* --- KEYFRAMES --- */
+/* Pulso compositor puro (transform + opacity em vez de animar box-shadow) */
+.m2-live-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: #78BE20;
+    will-change: transform, opacity;
+    animation: m2LivePulse 2.2s ease-out infinite;
+}
+
+/* --- KEYFRAMES (100% GPU COMPOSITOR: TRANSFORM3D / OPACITY) --- */
 @keyframes m2AuroraA {
-    0%, 100% { transform: translate(0, 0) scale(1); }
-    50% { transform: translate(-28px, 24px) scale(1.12); }
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(-28px, 24px, 0) scale(1.1); }
 }
 
 @keyframes m2AuroraB {
-    0%, 100% { transform: translate(0, 0) scale(1); }
-    50% { transform: translate(32px, -22px) scale(1.1); }
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(32px, -22px, 0) scale(1.08); }
 }
 
 @keyframes m2AuroraC {
-    0%, 100% { transform: translate(0, 0) scale(0.95); opacity: 0.65; }
-    50% { transform: translate(-18px, -14px) scale(1.15); opacity: 1; }
+    0%, 100% { transform: translate3d(0, 0, 0) scale(0.96); opacity: 0.65; }
+    50% { transform: translate3d(-18px, -14px, 0) scale(1.12); opacity: 1; }
 }
 
 @keyframes m2GridPan {
-    from { transform: translate(0, 0); }
-    to { transform: translate(44px, 44px); }
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(44px, 44px, 0); }
 }
 
 @keyframes m2BeamSweep {
-    0%, 18% { transform: translateX(-65%); opacity: 0; }
+    0%, 18% { transform: translate3d(0, 0, 0); opacity: 0; }
     45% { opacity: 1; }
-    72%, 100% { transform: translateX(65%); opacity: 0; }
-}
-
-@keyframes m2TriFloatA {
-    0%, 100% { transform: translateY(0) rotate(-6deg); }
-    50% { transform: translateY(-18px) rotate(4deg); }
-}
-
-@keyframes m2TriFloatB {
-    0%, 100% { transform: translateY(0) rotate(8deg); }
-    50% { transform: translateY(16px) rotate(-5deg); }
+    72%, 100% { transform: translate3d(340%, 0, 0); opacity: 0; }
 }
 
 @keyframes m2RiseParticle {
-    0% { transform: translateY(0) scale(0.8); opacity: 0; }
+    0% { transform: translate3d(0, 0, 0) scale(0.8); opacity: 0; }
     15% { opacity: 0.85; }
     85% { opacity: 0.55; }
-    100% { transform: translateY(-105vh) scale(1.2); opacity: 0; }
+    100% { transform: translate3d(0, -105vh, 0) scale(1.15); opacity: 0; }
 }
 
 @keyframes m2LogoFloat {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
-}
-
-@keyframes m2LogoScale {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.028); }
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -10px, 0); }
 }
 
 @keyframes m2LogoRing {
-    0% { transform: scale(0.94); opacity: 0.72; }
-    100% { transform: scale(1.18); opacity: 0; }
+    0% { transform: scale(0.94) translateZ(0); opacity: 0.72; }
+    100% { transform: scale(1.18) translateZ(0); opacity: 0; }
 }
 
 @keyframes m2Sheen {
-    0%, 28% { transform: translateX(-140%); }
-    56%, 100% { transform: translateX(140%); }
+    0%, 28% { transform: translate3d(-140%, 0, 0); }
+    56%, 100% { transform: translate3d(140%, 0, 0); }
 }
 
 @keyframes m2DividerGlow {
-    0%, 100% { transform: scaleX(0.88); opacity: 0.75; }
-    50% { transform: scaleX(1.2); opacity: 1; }
+    0%, 100% { transform: scaleX(0.88) translateZ(0); opacity: 0.75; }
+    50% { transform: scaleX(1.2) translateZ(0); opacity: 1; }
 }
 
 @keyframes m2FadeRise {
-    from { opacity: 0; transform: translateY(14px); }
-    to { opacity: 1; transform: translateY(0); }
+    from { opacity: 0; transform: translate3d(0, 14px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
 @keyframes m2BorderSpin {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
+    from { transform: translate3d(-50%, -50%, 0) rotate(0deg); }
+    to { transform: translate3d(-50%, -50%, 0) rotate(360deg); }
 }
 
 @keyframes m2IconRipple {
-    0% { transform: scale(0.85); opacity: 0.75; }
-    100% { transform: scale(1.52); opacity: 0; }
+    0% { transform: scale(0.85) translateZ(0); opacity: 0.75; }
+    100% { transform: scale(1.52) translateZ(0); opacity: 0; }
 }
 
 @keyframes m2Bob {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-4px); }
-}
-
-@keyframes m2ArrowLift {
-    0%, 100% { transform: translateY(1px); }
-    50% { transform: translateY(-3px); }
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -4px, 0); }
 }
 
 @keyframes m2BtnShimmer {
-    0%, 25% { transform: translateX(-140%); }
-    60%, 100% { transform: translateX(140%); }
+    0%, 25% { transform: translate3d(-140%, 0, 0); }
+    60%, 100% { transform: translate3d(140%, 0, 0); }
 }
 
 @keyframes m2LivePulse {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(120, 190, 32, 0.5); }
-    50% { box-shadow: 0 0 0 5px rgba(120, 190, 32, 0); }
+    0% { transform: scale(1); opacity: 0.65; }
+    75%, 100% { transform: scale(2.4); opacity: 0; }
 }
 
 @keyframes valMarqueeLeft {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
 }
 
 @keyframes valMarqueeRight {
-    from { transform: translateX(-50%); }
-    to { transform: translateX(0); }
+    from { transform: translate3d(-50%, 0, 0); }
+    to { transform: translate3d(0, 0, 0); }
 }
 
 @media (max-width: 960px) {
@@ -1025,24 +987,21 @@ select,
     .m2-logo-card { padding: 26px 28px 22px; }
 }
 
-/* --- DRAG OVERLAY & LOADING --- */
+/* --- DRAG OVERLAY & LOADING (display:none quando inativo evita alocar blur na VRAM) --- */
 #drag-overlay {
     position: fixed;
     inset: 0;
     z-index: 9998;
-    display: flex;
+    display: none;
     align-items: center;
     justify-content: center;
     padding: 20px;
-    background: rgba(62, 0, 16, 0.86);
-    backdrop-filter: blur(4px);
-    opacity: 0;
+    background: rgba(62, 0, 16, 0.88);
     pointer-events: none;
-    transition: opacity 0.16s ease;
 }
 
 #drag-overlay.active {
-    opacity: 1;
+    display: flex;
     pointer-events: auto;
 }
 
